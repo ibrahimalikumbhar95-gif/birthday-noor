@@ -1,0 +1,410 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Noor! 🎉</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Beautiful animated gradient background */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background gradient */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Main Card Container */
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            transform: scale(0);
+            animation: popIn 0.8s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Heading Styles */
+        h1 {
+            font-size: 3rem;
+            color: #e73c7e;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Message Styles */
+        .message {
+            font-size: 1.3rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Surprise Button Styles */
+        .surprise-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .surprise-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Hidden Surprise Message */
+        .surprise-message {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            animation: slideUp 0.5s ease-out;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Balloons */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 60px;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: float 8s ease-in infinite;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .balloon:nth-child(1) {
+            left: 10%;
+            background: #ff6b6b;
+            animation-delay: 0s;
+        }
+
+        .balloon:nth-child(2) {
+            left: 30%;
+            background: #4ecdc4;
+            animation-delay: 2s;
+            width: 40px;
+            height: 50px;
+        }
+
+        .balloon:nth-child(3) {
+            left: 50%;
+            background: #ffe66d;
+            animation-delay: 4s;
+        }
+
+        .balloon:nth-child(4) {
+            left: 70%;
+            background: #a8e6cf;
+            animation-delay: 1s;
+            width: 45px;
+            height: 55px;
+        }
+
+        .balloon:nth-child(5) {
+            left: 90%;
+            background: #ff8b94;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .birthday-card {
+                padding: 35px 25px;
+            }
+        }
+
+        /* Sparkle effect for heading */
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!Floating Balloons Background Elements -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+       <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main Birthday Card -->
+    <div class="birthday-card">
+        <!-- Main Heading with sparkle animation on emoji -->
+        <h1>Happy Birthday Noor 🎉 <span class="sparkle">🎉</span></h1>
+        
+        <!-- Sweet Message -->
+        <p class="message">
+            Wishing you lots of happiness, success, and love!<br>
+            May all your dreams come true and your day be filled with joy! ✨
+        </p>
+        
+        <!-- Surprise Button -->
+        <button class="surprise-btn" onclick="revealSurprise()">
+            🎁 Click for Surprise
+        </button>
+        
+        <!-- Hidden Surprise Message (revealed on button click) -->
+        <div class="surprise-message" id="surprise">
+            🎂 You are amazing, Noor! 🎂<br>
+            Here's to another fantastic year ahead!<br>
+            <span style="font-size: 2rem;">🎈🎊🎁</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Reveal Surprise Function
+         * Shows the hidden message and triggers confetti animation
+         */
+        function revealSurprise() {
+            const surpriseDiv = document.getElementById('surprise');
+            const button = document.querySelector('.surprise-btn');
+            
+            // Show the surprise message
+            surpriseDiv.style.display = 'block';
+            
+            // Disable button after click
+            button.disabled = true;
+            button.textContent = '🎉 Surprise Unlocked!';
+            button.style.opacity = '0.7';
+            button.style.cursor = 'default';
+            
+            // Trigger confetti explosion
+            createConfettiExplosion();
+        }
+
+        /**
+         * Confetti Animation System
+         * Creates a beautiful confetti effect using HTML5 Canvas
+         */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Confetti particles array
+        let confettiParticles = [];
+        
+        // Confetti colors
+        const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#a8e6cf', '#ff8b94', '#c7ceea', '#ffd93d'];
+
+        /**
+         * Confetti Particle Class
+         * Each particle has position, velocity, color, and rotation properties
+         */
+        class ConfettiParticle {
+            constructor(x, y, burst = false) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || -10;
+                this.size = Math.random() * 10 + 5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.speedY = burst ? Math.random() * -15 - 5 : Math.random() * 3 + 2;
+                this.speedX = burst ? (Math.random() - 0.5) * 20 : (Math.random() - 0.5) * 2;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 10;
+                this.gravity = 0.2;
+                this.opacity = 1;
+            }
+
+            // Update particle position and properties
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                this.speedY += this.gravity;
+                
+                // Fade out when falling
+                if (this.speedY > 0) {
+                    this.opacity -= 0.005;
+                }
+            }
+
+            // Draw the particle on canvas
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        /**
+         * Create Confetti Explosion
+         * Generates particles bursting from center of screen
+         */
+        function createConfettiExplosion() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            for (let i = 0; i < 150; i++) {
+                confettiParticles.push(new ConfettiParticle(centerX, centerY, true));
+            }
+        }
+
+        /**
+         * Initialize Background Confetti
+         * Adds gentle falling confetti
+         */
+        function initConfetti() {
+            setInterval(() => {
+                if (confettiParticles.length < 100) {
+                    confettiParticles.push(new ConfettiParticle());
+                }
+            }, 200);
+        }
+
+        /**
+         * Animation Loop
+         * Continuously updates and draws all particles
+         */
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Update and draw each particle
+            confettiParticles = confettiParticles.filter(particle => {
+                particle.update();
+                particle.draw();
+                return particle.opacity > 0 && particle.y < canvas.height + 50;
+            });
+            
+            requestAnimationFrame(animate);
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Start confetti animation
+        initConfetti();
+        animate();
+    </script>
+</body>
+</html>  
